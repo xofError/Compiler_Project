@@ -238,7 +238,10 @@ class Lexer:
                 continue
 
             if ch in STRING_QUOTES:
+                error_count = len(self.errors)
                 self.tokenize_string()
+                if len(self.errors) > error_count:
+                    break
                 continue
 
             start_line = self.line
