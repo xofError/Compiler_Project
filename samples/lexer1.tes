@@ -1,0 +1,8 @@
+funk <int> sum(numlist as vector) {
+ result :: int = 0;
+ for (i = 0 to length(numlist))
+ begin
+ result = result + numlist[i];
+ endfor
+  return result;
+ }
