@@ -1,0 +1,7 @@
+funk <int> add(a as int, b as int) {
+  return a + b;
+}
+
+funk <null> main() {
+  print(add(1, 2));
+}

@@ -44,18 +44,74 @@ Python implementation of the TesLang compiler front-end.
   - Top-level statements are rejected by semantic analysis.
   - Put executable code inside functions.
 
-## Run
+## Compile And Run A `.tes` Program
+
+Run all commands from the repository root.
+
+### 1. Check the source for syntax and semantic errors
+
+Replace `samples/main.tes` with your own `.tes` file:
+
+```bash
+python3 -m src.compiler --color never < samples/main.tes
+```
+
+If the program is valid, this prints:
+
+```text
+No syntax or semantic errors found.
+```
+
+### 2. Compile TesLang to TSVM IR
+
+Write the generated TSVM program to a file:
+
+```bash
+python3 -m src.compiler --emit-ir --color never < samples/main.tes > program.tsvm
+```
+
+### 3. Build the TSVM runner
+
+You only need to do this once, or after changing files in `tsvm-master/`:
+
+```bash
+make -C tsvm-master
+```
+
+### 4. Run the compiled program
+
+```bash
+./tsvm-master/tsvm program.tsvm
+```
+
+For a program that reads input with `scan()`, redirect input like this:
+
+```bash
+./tsvm-master/tsvm program.tsvm < input.txt
+```
+
+To save output:
+
+```bash
+./tsvm-master/tsvm program.tsvm > output.txt
+```
+
+### One-command example
+
+Compile and run a `.tes` file:
+
+```bash
+python3 -m src.compiler --emit-ir --color never < samples/main.tes > program.tsvm
+make -C tsvm-master
+./tsvm-master/tsvm program.tsvm
+```
+
+## Other Useful Commands
 
 Tokenize only:
 
 ```bash
 python3 -m src.lexer --format plain < samples/lexer1.tes
-```
-
-Parse and semantically check:
-
-```bash
-python3 -m src.compiler --color never < samples/lexer1.tes
 ```
 
 Show tokens through the compiler entry point:

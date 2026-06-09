@@ -1,2 +1,15 @@
 __pycache__/lexer.cpython-314.pyc
 __pycache__/test_lexer.cpython-314.pyc
+src/__pycache__/__init__.cpython-314.pyc
+src/__pycache__/ast_nodes.cpython-314.pyc
+src/__pycache__/chain.cpython-314.pyc
+src/__pycache__/codegen.cpython-314.pyc
+src/__pycache__/compiler.cpython-314.pyc
+src/__pycache__/diagnostics.cpython-314.pyc
+src/__pycache__/lexer.cpython-314.pyc
+src/__pycache__/parser.cpython-314.pyc
+src/__pycache__/semantic.cpython-314.pyc
+tests/__pycache__/test_codegen.cpython-314.pyc
+tests/__pycache__/test_lexer.cpython-314.pyc
+tests/__pycache__/test_semantic.cpython-314.pyc
+.gitignore
