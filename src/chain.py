@@ -1,6 +1,6 @@
-from lexer import Lexer
-from parser import Parser
-from semantic import SemanticAnalyzer
+from src.lexer import Lexer
+from src.parser import Parser
+from src.semantic import SemanticAnalyzer
 
 source = """
 funk <int> find(A as vector, n as int)

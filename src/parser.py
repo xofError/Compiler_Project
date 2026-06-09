@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from typing import List, Optional, Sequence, Tuple
 
-from ast_nodes import (
+from src.ast_nodes import (
     ArrayAccess,
     Assign,
     AssignExpr,
@@ -28,7 +28,7 @@ from ast_nodes import (
     VectorLiteral,
     WhileStmt,
 )
-from lexer import Token
+from src.lexer import Token
 
 EOF_TOKEN = "EOF"
 
@@ -435,4 +435,3 @@ class Parser:
 
 class ParsePanic(Exception):
     pass
-

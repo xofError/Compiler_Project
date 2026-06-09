@@ -2,7 +2,7 @@ import io
 import unittest
 from contextlib import redirect_stdout
 
-from lexer import Lexer, print_plain
+from src.lexer import Lexer, print_plain
 
 
 def lex(source):

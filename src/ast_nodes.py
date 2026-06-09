@@ -3,7 +3,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import List, Optional
 
-from lexer import Token
+from src.lexer import Token
 
 
 @dataclass
@@ -171,5 +171,4 @@ class AssignExpr(Expr):
 @dataclass
 class ErrorExpr(Expr):
     token: Token
-
 

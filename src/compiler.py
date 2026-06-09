@@ -14,9 +14,9 @@ import argparse
 import sys
 from typing import List, Sequence
 
-from lexer import Lexer
-from parser import Parser
-from semantic import SemanticAnalyzer
+from src.lexer import Lexer
+from src.parser import Parser
+from src.semantic import SemanticAnalyzer
 
 
 RESET = "\033[0m"
@@ -74,7 +74,7 @@ def main() -> None:
         if lexer_errors:
             print_diagnostics(lexer_errors, use_color)
             sys.exit(1)
-        from lexer import print_pretty_table
+        from src.lexer import print_pretty_table
 
         print_pretty_table(tokens, use_color)
         return
@@ -86,7 +86,7 @@ def main() -> None:
 
     if args.emit_ir:
         try:
-            from codegen import CodeGenError, IRGenerator
+            from src.codegen import CodeGenError, IRGenerator
 
             print(IRGenerator(program, builtin_style=args.builtin_style).generate(), end="")
         except CodeGenError as exc:

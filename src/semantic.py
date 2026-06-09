@@ -4,7 +4,7 @@ from dataclasses import dataclass, field
 from enum import Enum
 from typing import Any, Optional, Sequence
 
-from diagnostics import Diagnostic
+from src.diagnostics import Diagnostic
 
 
 class Type(str, Enum):

@@ -1,6 +1,6 @@
 import unittest
 
-from ast_nodes import (
+from src.ast_nodes import (
     Assign,
     BinaryExpr,
     CallExpr,
@@ -12,8 +12,8 @@ from ast_nodes import (
     VarDecl,
     Variable,
 )
-from lexer import Token
-from semantic import SemanticAnalyzer
+from src.lexer import Token
+from src.semantic import SemanticAnalyzer
 
 
 def tok(value="x", token_type="IDENT", line=1, column=1):

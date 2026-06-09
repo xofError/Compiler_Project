@@ -4,30 +4,30 @@ Python implementation of the TesLang compiler front-end.
 
 ## Current Pipeline
 
-1. `lexer.py`
+1. `src/lexer.py`
    - Reads TesLang source text.
    - Removes nested `</ ... />` comments.
    - Emits tokens with `Line | Column | Token | Value`.
 
-2. `ast_nodes.py`
+2. `src/ast_nodes.py`
    - Defines the AST dataclasses shared by parser, semantic analysis, and later codegen.
 
-3. `parser.py`
+3. `src/parser.py`
    - Parses lexer tokens with a recursive-descent parser.
    - Uses precedence methods for expressions, from assignment down to primary expressions.
 
-4. `semantic.py`
+4. `src/semantic.py`
    - Runs semantic analysis on the AST.
    - Uses a two-pass function strategy:
      - Pass 1 registers function signatures.
      - Pass 2 checks function bodies.
    - Checks Ghost, Garbage, duplicate declarations, type mismatches, return types, and function calls.
 
-5. `compiler.py`
+5. `src/compiler.py`
    - Chains lexer, parser, and semantic analyzer.
    - Provides the command-line entry point.
 
-6. `diagnostics.py`
+6. `src/diagnostics.py`
    - Provides structured diagnostics with `phase`, `code`, `line`, `column`, and `message`.
 
 ## Important Language Decisions
@@ -49,19 +49,19 @@ Python implementation of the TesLang compiler front-end.
 Tokenize only:
 
 ```bash
-python3 lexer.py --format plain < samples/lexer1.tes
+python3 -m src.lexer --format plain < samples/lexer1.tes
 ```
 
 Parse and semantically check:
 
 ```bash
-python3 compiler.py --color never < samples/lexer1.tes
+python3 -m src.compiler --color never < samples/lexer1.tes
 ```
 
 Show tokens through the compiler entry point:
 
 ```bash
-python3 compiler.py --tokens --color never < samples/lexer1.tes
+python3 -m src.compiler --tokens --color never < samples/lexer1.tes
 ```
 
 ## How To Chain The Compiler Manually
@@ -69,9 +69,9 @@ python3 compiler.py --tokens --color never < samples/lexer1.tes
 Use this sequence if you want to call the phases from Python code:
 
 ```python
-from lexer import Lexer
-from parser import Parser
-from semantic import SemanticAnalyzer
+from src.lexer import Lexer
+from src.parser import Parser
+from src.semantic import SemanticAnalyzer
 
 source = """
 funk <int> main() {
@@ -98,7 +98,7 @@ if semantic_errors:
 print("No syntax or semantic errors found.")
 ```
 
-The CLI does the same chain in `compiler.py`:
+The CLI does the same chain in `src/compiler.py`:
 
 ```text
 source code
@@ -111,26 +111,26 @@ source code
 Run tests:
 
 ```bash
-python3 -m unittest -v test_lexer.py test_semantic.py
+python3 -m unittest discover -s tests -v
 ```
 
 Syntax-check Python files:
 
 ```bash
-python3 -m py_compile lexer.py ast_nodes.py parser.py compiler.py semantic.py diagnostics.py test_lexer.py test_semantic.py
+python3 -m py_compile src/lexer.py src/ast_nodes.py src/parser.py src/compiler.py src/semantic.py src/diagnostics.py tests/test_lexer.py tests/test_semantic.py
 ```
 
 ## File Responsibilities
 
-- `lexer.py`: tokenization only.
-- `ast_nodes.py`: AST dataclasses.
-- `parser.py`: recursive-descent parser.
-- `compiler.py`: CLI pipeline.
-- `semantic.py`: symbol table, scope handling, semantic checks.
-- `diagnostics.py`: reusable diagnostic format.
-- `test_lexer.py`: lexer regression tests.
-- `test_semantic.py`: semantic analyzer tests.
+- `src/lexer.py`: tokenization only.
+- `src/ast_nodes.py`: AST dataclasses.
+- `src/parser.py`: recursive-descent parser.
+- `src/compiler.py`: CLI pipeline.
+- `src/semantic.py`: symbol table, scope handling, semantic checks.
+- `src/diagnostics.py`: reusable diagnostic format.
+- `tests/test_lexer.py`: lexer regression tests.
+- `tests/test_semantic.py`: semantic analyzer tests.
 
 ## Next Suggested Step
 
-Add `codegen.py` after semantic checks are stable, then call it from `compiler.py --emit-ir`.
+Add `src/codegen.py` after semantic checks are stable, then call it from `src/compiler.py --emit-ir`.
